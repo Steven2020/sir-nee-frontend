@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+/* src/index.css */
+
+/* Opcional: Esto ayuda a que el fondo gris claro del body se vea bien */
+body {
+  min-height: 100vh; /* Asegura que el body ocupe toda la altura */
+  margin: 0;
+  /* El fondo gris lo pusimos en el componente LoginCard, no aquí */
+}
