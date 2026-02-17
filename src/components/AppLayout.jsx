@@ -9,6 +9,7 @@ import api from '../api/axios';
 // COMPONENTE 1: Barra Superior (Topbar)
 // =======================================================
 const Topbar = ({ user, onLogout }) => {
+
     const fraseInspiradora = {
         texto: "Si un niño no puede aprender de la manera en que enseñamos, debemos enseñar de la manera en que él aprende.",
         autor: "Ignacio Estrada"
@@ -19,8 +20,9 @@ const Topbar = ({ user, onLogout }) => {
             <div className="text-xl font-bold text-indigo-600 flex-shrink-0">
                 UEAV-SIR-NEE
             </div> 
+            
+            <div className="hidden lg:flex flex-col items-center justify-center flex-grow px-4 text-center min-w-0">
 
-            <div className="hidden lg:flex flex-col items-center justify-center flex-grow px-4 text-center">
                 <p className="text-gray-600 italic font-medium text-sm md:text-base leading-tight">
                     "{fraseInspiradora.texto}"
                 </p>
@@ -45,7 +47,6 @@ const Topbar = ({ user, onLogout }) => {
     );
 };
 
-// =======================================================
 // COMPONENTE 2: Sidebar (USANDO AXIOS)
 // =======================================================
 const Sidebar = ({ userRol }) => {
@@ -185,7 +186,7 @@ const Sidebar = ({ userRol }) => {
     );
 };
 
-// =======================================================
+
 // COMPONENTE 3: Layout Principal
 // =======================================================
 const AppLayout = ({ children }) => {

@@ -6,7 +6,7 @@ import {
 } from 'lucide-react';
 
 const StatCard = ({ label, value, icon: Icon, color, detail }) => (
-    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-start justify-between transition-all hover:shadow-md">
+    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-start justify-between transition-all hover:shadow-md min-h-[120px]">
         <div>
             <p className="text-xs font-black text-gray-400 uppercase tracking-widest mb-1">{label}</p>
             <h3 className="text-3xl font-black text-gray-800">{value}</h3>
@@ -45,8 +45,6 @@ const Dashboard = () => {
 
                 const timestamp = Date.now();
                 
-                // NOTA: He corregido la URL de 'proximos' a 'proximosSeguimientos' 
-                // para que coincida con tu archivo de rutas de Express.
                 const [resStats, resProximos] = await Promise.all([
                     axios.get(`/dashboard/stats?t=${timestamp}`, config),
                     axios.get(`/dashboard/proximos?t=${timestamp}`, config)
@@ -89,17 +87,17 @@ const Dashboard = () => {
         <div className="p-4 md:p-8 max-w-7xl mx-auto space-y-8">
             <div className="flex justify-between items-end">
                 <div>
-                    <h1 className="text-3xl font-black text-gray-900 flex items-center gap-3">
+                    <h1 className="text-3xl font-black text-gray-900 flex items-center gap-3 min-h-[56px]">
                         {isAdministrator && <Shield className="text-indigo-600" size={32} />}
                         Sistema de informacion de registro de estudiantes con NEE
                     </h1>
-                    <p className="text-gray-500 font-medium">
+                    <p className="text-gray-500 font-medium min-h-[24px]">
                         Bienvenido, <span className="text-indigo-600 font-bold uppercase">{nombre || 'Profesional'}</span>. Estado actual de tu gestión.
                     </p>
                 </div>
                 <div className="hidden md:block text-right">
-                    <p className="text-xs font-bold text-gray-400 uppercase">Fecha de hoy</p>
-                    <p className="font-bold text-gray-700">
+                    <p className="text-xs font-bold text-gray-400 uppercase min-h-[16px]">Fecha de hoy</p>
+                    <p className="font-bold text-gray-700 min-h-[20px]">
                         {new Date().toLocaleDateString('es-EC', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}
                     </p>
                 </div>
@@ -113,11 +111,11 @@ const Dashboard = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-6">
-                    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 min-h-[300px]">
                         <h3 className="font-black text-gray-800 uppercase text-sm tracking-wider mb-4 flex items-center gap-2">
                             <Clock size={18} className="text-indigo-600" /> Próximos Seguimientos
                         </h3>
-                        <div className="space-y-4">
+                        <div className="space-y-4 min-h-[180px]">
                             {proximos.length > 0 ? (
                                 proximos.map((item, index) => (
                                     <div key={index} className="flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-100 hover:bg-white transition-colors">
@@ -139,7 +137,7 @@ const Dashboard = () => {
                                     </div>
                                 ))
                             ) : (
-                                <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl border border-gray-100 italic text-gray-400 text-xs uppercase font-bold tracking-widest">
+                                <div className="flex items-center justify-center p-6 bg-gray-50 rounded-xl border border-gray-100 italic text-gray-400 text-xs uppercase font-bold tracking-widest min-h-[60px]">
                                     No hay seguimientos programados.
                                 </div>
                             )}
@@ -148,15 +146,15 @@ const Dashboard = () => {
                 </div>
 
                 <div className="space-y-6">
-                    <div className="bg-indigo-900 p-6 rounded-2xl shadow-xl text-white">
-                        <h3 className="font-black uppercase text-[10px] tracking-[0.2em] text-indigo-300 mb-4 text-center">Perfil de Usuario</h3>
-                        <div className="space-y-2 text-center">
-                            <p className="text-2xl font-black leading-tight uppercase tracking-tight">{nombre}</p>
+                    <div className="bg-indigo-900 p-6 rounded-2xl shadow-xl text-white min-h-[250px]">
+                        <h3 className="font-black uppercase text-[10px] tracking-[0.2em] text-indigo-300 mb-4 text-center min-h-[16px]">Perfil de Usuario</h3>
+                        <div className="space-y-2 text-center min-h-[80px]">
+                            <p className="text-2xl font-black leading-tight uppercase tracking-tight">{nombre || 'Usuario'}</p>
                             <div className="inline-block px-3 py-1 bg-indigo-700 rounded-lg text-[10px] font-black tracking-widest uppercase">
-                                {rol}
+                                {rol || 'ROL'}
                             </div>
                         </div>
-                        <div className="mt-8 pt-6 border-t border-indigo-800 text-center">
+                        <div className="mt-8 pt-6 border-t border-indigo-800 text-center min-h-[40px]">
                             <p className="text-xs text-indigo-200 italic leading-relaxed">
                                 "El acompañamiento integral es la base del éxito académico."
                             </p>
@@ -169,6 +167,7 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
+
 
 
 

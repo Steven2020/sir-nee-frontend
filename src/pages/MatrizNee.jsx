@@ -68,7 +68,7 @@ const MatrizNee = () => {
                     className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg font-bold flex items-center shadow-lg transition-transform active:scale-95"
                 >
                     <Printer className="w-4 h-4 mr-2" />
-                    EXPORTAR A PDF / IMPRIMIR
+                    EXPORTAR A PDF
                 </button>
             </div>
 
@@ -166,19 +166,35 @@ const MatrizNee = () => {
             </div>
 
             <style dangerouslySetInnerHTML={{ __html: `
-                @media print {
-                    body * { visibility: hidden; }
-                    #documento-imprimible, #documento-imprimible * { visibility: visible; }
-                    #documento-imprimible {
-                        position: absolute;
-                        left: 0;
-                        top: 0;
-                        width: 100%;
-                    }
-                    .no-print { display: none !important; }
-                    @page { size: landscape; margin: 1cm; }
-                }
-            `}} />
+                @media print {
+
+                body * {
+                    visibility: hidden;
+                }
+
+                #documento-imprimible,
+                #documento-imprimible * {
+                    visibility: visible;
+                }
+
+                #documento-imprimible {
+                    position: absolute;
+                    left: 0;
+                    top: 0;
+                    width: 100%;
+                }
+
+                .no-print {
+                    display: none !important;
+                }
+
+                @page {
+                    size: landscape;
+                    margin: 1cm;
+                }
+                }
+            `}} />
+
         </div>
     );
 };
