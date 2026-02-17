@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import axios from "axios"; 
+// 1. Usamos tu instancia configurada
+import api from "../api/axios"; 
 import {
   Plus, User, Edit3, Calendar, ClipboardList,
   AlertCircle, Phone, Home, Printer, ShieldCheck, Mail, MapPin, Globe, BookmarkCheck
@@ -9,9 +10,6 @@ import ModalSeguimiento from "../components/ModalSeguimiento";
 import ModalEditarEstudiante from "../components/ModalEditarEstudiante";
 import ModalEditarRepresentante from "../components/ModalEditarRepresentante";
 import ModalEditarNEE from "../components/ModalEditarNEE";
-
-const API_CASOS = "http://localhost:3000/api/casos";
-const API_PSICO = "http://localhost:3000/api/psicopedagogos";
 
 export default function HistorialEstudiante() {
   const { id: estudianteId } = useParams();
@@ -24,14 +22,11 @@ export default function HistorialEstudiante() {
   const [mostrarEditarRep, setMostrarEditarRep] = useState(false);
   const [mostrarEditarNEE, setMostrarEditarNEE] = useState(false);
 
-  const token = localStorage.getItem("token");
-
-  // CONFIGURACIÓN DE AXIOS PARA LAS RUTAS
+  // 2. Funciones de carga usando la instancia inteligente 'api'
   const cargarEstudiante = async () => {
     try {
-      const res = await axios.get(`${API_PSICO}/estudiantes/${estudianteId}/expediente`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      // Solo la ruta, 'api' ya sabe si es localhost o Railway y ya lleva el token
+      const res = await api.get(`/psicopedagogos/estudiantes/${estudianteId}/expediente`);
       setEstudiante(res.data);
     } catch (err) { 
       console.error("Error al cargar expediente", err); 
@@ -40,9 +35,7 @@ export default function HistorialEstudiante() {
 
   const cargarHistorial = async () => {
     try {
-      const res = await axios.get(`${API_CASOS}/estudiantes/${estudianteId}/historial`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const res = await api.get(`/casos/estudiantes/${estudianteId}/historial`);
       setHistorial(res.data);
     } catch (err) { 
       console.error("Error al cargar historial", err); 
